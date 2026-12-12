@@ -359,8 +359,9 @@ const links = [
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		gap: 0.4rem;
-		padding: var(--pad) max(var(--pad), calc((100vw - 80rem) / 2 + var(--pad)));
+		gap: 0.22rem;
+		overflow-y: auto;
+		padding: clamp(5rem, 9vh, 7rem) max(var(--pad), calc((100vw - 80rem) / 2 + var(--pad)));
 	}
 	.sheet[hidden] {
 		display: none;
@@ -369,9 +370,10 @@ const links = [
 		align-self: flex-start; /* link is only as wide as its text, not the full row */
 		font-family: var(--display);
 		font-weight: 700;
-		font-size: clamp(3rem, 14vw, 5rem);
+		font-size: clamp(2.35rem, 8vw, 4rem);
 		text-transform: uppercase;
-		line-height: 1.05;
+		line-height: 1;
+		letter-spacing: 0.005em;
 	}
 	.sheet a:hover {
 		color: var(--accent);
