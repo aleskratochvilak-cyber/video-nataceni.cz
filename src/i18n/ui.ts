@@ -14,6 +14,7 @@ export const withBase = (p: string) => import.meta.env.BASE_URL.replace(/\/$/, '
 export const paths = {
 	home: { cs: withBase('/cs/'), en: withBase('/en/') },
 	contact: { cs: withBase('/cs/kontakt/'), en: withBase('/en/contact/') },
+	events: { cs: withBase('/cs/kameraman-na-akce-a-konference/'), en: withBase('/en/events-and-conferences/') },
 	gdpr: { cs: withBase('/cs/gdpr/'), en: withBase('/en/gdpr/') },
 	faq: { cs: withBase('/cs/faq/'), en: withBase('/en/faq/') },
 	blog: { cs: withBase('/cs/blog/'), en: withBase('/en/blog/') },
