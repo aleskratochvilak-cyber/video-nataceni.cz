@@ -28,7 +28,6 @@ const other = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
 const home = paths.home[lang];
 const links = [
 	{ href: `${home}#sluzby`, label: c.nav.services },
-	{ href: paths.events[lang], label: lang === 'cs' ? 'Akce a konference' : 'Events & conferences' },
 	{ href: `${home}#tvorba`, label: c.nav.work },
 	{ href: `${home}#o-nas`, label: c.nav.about },
 	{ href: paths.blog[lang], label: c.nav.blog },
@@ -359,9 +358,8 @@ const links = [
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		gap: 0.22rem;
-		overflow-y: auto;
-		padding: clamp(5rem, 9vh, 7rem) max(var(--pad), calc((100vw - 80rem) / 2 + var(--pad)));
+		gap: 0.4rem;
+		padding: var(--pad) max(var(--pad), calc((100vw - 80rem) / 2 + var(--pad)));
 	}
 	.sheet[hidden] {
 		display: none;
@@ -370,10 +368,9 @@ const links = [
 		align-self: flex-start; /* link is only as wide as its text, not the full row */
 		font-family: var(--display);
 		font-weight: 700;
-		font-size: clamp(2.35rem, 8vw, 4rem);
+		font-size: clamp(3rem, 14vw, 5rem);
 		text-transform: uppercase;
-		line-height: 1;
-		letter-spacing: 0.005em;
+		line-height: 1.05;
 	}
 	.sheet a:hover {
 		color: var(--accent);
