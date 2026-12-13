@@ -94,6 +94,7 @@ const videoIds = ['H_BA-Xo0QS8', 'DF43c0dtMwM'];
         iframe.allow = 'autoplay; fullscreen; picture-in-picture';
         iframe.allowFullscreen = true;
         iframe.title = button.getAttribute('aria-label') ?? '';
+        iframe.style.cssText = 'display:block;width:100%;height:100%;border:0;';
         frame.replaceChildren(iframe);
         dialog.showModal();
       });
@@ -230,10 +231,12 @@ const videoIds = ['H_BA-Xo0QS8', 'DF43c0dtMwM'];
   .event-player {
     width: min(92vw, 70rem);
     max-width: none;
+    max-height: 92vh;
     padding: 3rem 0 0;
     border: 1px solid var(--line);
     background: #080809;
     color: white;
+    overflow: visible;
   }
   .event-player::backdrop { background: rgba(0,0,0,.88); }
   .event-player__close {
