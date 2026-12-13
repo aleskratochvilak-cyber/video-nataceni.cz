@@ -1,0 +1,324 @@
+---
+import Base from '../layouts/Base.astro';
+import { paths, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const copy = {
+  cs: {
+    title: 'Kameraman na akce – aftermovie a reportáže | Praha a ČR',
+    description: 'Natáčení festivalů, městských slavností, kulturních a sportovních akcí. Aftermovie, reportáže a videa pro pořadatele, města a organizátory po celé ČR.',
+    eyebrow: 'KAMERAMAN · AFTERMOVIE · REPORTÁŽE',
+    heading: 'Aftermovie a reportáže z akcí',
+    intro: 'Každá akce má svou atmosféru, příběh a jedinečné okamžiky. Profesionální video je zachytí a předá dál – návštěvníkům, partnerům i lidem, kteří se akce nemohli zúčastnit. Zajišťujeme natáčení festivalů, městských slavností, kulturních programů, sportovních událostí i komunitních akcí.',
+    work: 'Ukázky z realizovaných akcí',
+    detail: 'Výběr videí z kulturních, společenských a sportovních událostí. Každá akce vyžaduje trochu jiný přístup – od zachycení atmosféry a návštěvníků až po důležité momenty programu.',
+    offer: 'Jaké akce natáčíme',
+    categories: [
+      ['Městské slavnosti a festivaly', 'Městské slavnosti, vinobraní, posvícení, folklorní festivaly a další veřejné kulturní akce.'],
+      ['Sportovní akce a závody', 'Běžecké události, závody, sportovní dny a komunitní sportovní akce.'],
+      ['Koncerty a kulturní programy', 'Koncerty, vystoupení, kulturní přehlídky a další společenské události.'],
+      ['Komunitní a rodinné akce', 'Lampionové průvody, sousedská setkání a programy pořádané městy, obcemi a městskými částmi.']
+    ],
+    deliverables: 'Co může výsledné video obsahovat',
+    items: [
+      ['Aftermovie', 'Dynamický sestřih zachycující atmosféru a nejzajímavější okamžiky akce.'],
+      ['Reportáž', 'Přehlednější zachycení programu, účastníků a důležitých momentů.'],
+      ['Krátká videa pro sociální sítě', 'Reels a další krátké formáty pro propagaci akce.'],
+      ['Letecké záběry', 'Pohled na místo konání, rozsah akce a její návštěvníky, pokud to podmínky dovolují.']
+    ],
+    extra: 'Videa lze připravit pro web pořadatele, sociální sítě, partnery i propagaci dalších ročníků.',
+    areaTitle: 'Natáčení akcí v Praze i po celé České republice',
+    area: 'Natáčení zajišťujeme v Praze, Středočeském kraji i dalších regionech České republiky. Rozsah produkce přizpůsobujeme charakteru akce a požadovanému výsledku.',
+    ctaLead: 'Plánujete festival, městskou slavnost nebo sportovní akci?',
+    ctaText: 'Připravíme video, které zachytí její atmosféru a pomůže s propagací dalších ročníků.',
+    cta: 'Poptat natáčení',
+    back: 'Další ukázky najdete také v portfoliu na hlavní stránce.',
+    labels: ['Festivaly a městské slavnosti', 'Festivaly a městské slavnosti', 'Festivaly a městské slavnosti', 'Kulturní a společenské akce', 'Kulturní a společenské akce', 'Sportovní akce', 'Sportovní akce']
+  },
+  en: {
+    title: 'Event Videographer – Aftermovies and Event Films | Prague & Czechia',
+    description: 'Filming festivals, city celebrations, cultural and sporting events. Aftermovies, event reports and videos for organizers, municipalities and brands across Czechia.',
+    eyebrow: 'VIDEOGRAPHER · AFTERMOVIES · EVENT FILMS',
+    heading: 'Aftermovies and event films',
+    intro: 'Every event has its own atmosphere, story and unique moments. A professional video captures them and shares them with visitors, partners and people who could not attend. We film festivals, city celebrations, cultural programmes, sporting events and community gatherings.',
+    work: 'Selected event films',
+    detail: 'A selection of videos from cultural, public and sporting events. Each event calls for a different approach – from capturing the atmosphere and audience to highlighting key moments in the programme.',
+    offer: 'Types of events we film',
+    categories: [
+      ['City celebrations and festivals', 'City festivals, wine festivals, traditional celebrations, folklore festivals and other public cultural events.'],
+      ['Sporting events and races', 'Running events, races, sports days and community sporting events.'],
+      ['Concerts and cultural programmes', 'Concerts, performances, cultural showcases and other public events.'],
+      ['Community and family events', 'Lantern parades, neighbourhood gatherings and events organized by towns, municipalities and city districts.']
+    ],
+    deliverables: 'Video formats',
+    items: [
+      ['Aftermovie', 'A dynamic edit capturing the atmosphere and highlights of an event.'],
+      ['Event report', 'A broader overview of the programme, participants and key moments.'],
+      ['Short social media videos', 'Reels and other short formats to promote the event.'],
+      ['Aerial footage', 'A view of the venue, scale of the event and visitors, where conditions allow.']
+    ],
+    extra: 'Videos can be prepared for the organizer’s website, social media, partners and promotion of future editions.',
+    areaTitle: 'Event filming in Prague and throughout Czechia',
+    area: 'We provide filming in Prague, Central Bohemia and other regions of the Czech Republic. The production is tailored to the event and the intended result.',
+    ctaLead: 'Planning a festival, city celebration or sporting event?',
+    ctaText: 'We create a film that captures its atmosphere and helps promote future editions.',
+    cta: 'Request a quote',
+    back: 'More work is available in the portfolio on the homepage.',
+    labels: ['Festivals and city celebrations', 'Festivals and city celebrations', 'Festivals and city celebrations', 'Cultural and public events', 'Cultural and public events', 'Sporting events', 'Sporting events']
+  }
+}[lang];
+
+const videos = [
+  'MkVUpOZPOPU', 'fhmHPPZRN94', 'oIXmNXaeOhg',
+  'WR7tUhXTH6c', 'oxQrtq5ykog',
+  'oZxsMxNDnyQ', '_VfmD4miTNg'
+];
+---
+
+<Base lang={lang} title={copy.title} description={copy.description} alt={paths.aftermovies}>
+  <section class="aftermovies-page">
+    <div class="aftermovies-page__glow" aria-hidden="true"></div>
+    <div class="wrap aftermovies-page__content">
+      <p class="aftermovies-page__eyebrow">{copy.eyebrow}</p>
+      <h1 class="aftermovies-page__title">{copy.heading}</h1>
+      <p class="aftermovies-page__intro">{copy.intro}</p>
+      <a class="btn btn--solid aftermovies-page__cta" href={paths.contact[lang]}>{copy.cta}</a>
+
+      <section class="aftermovies-page__work" aria-labelledby="aftermovies-work-title">
+        <h2 id="aftermovies-work-title" class="aftermovies-page__heading">{copy.work}</h2>
+        <ul class="aftermovies-page__videos">
+          {videos.map((id, i) => (
+            <li>
+              <button class="aftermovie-video" type="button" data-yt={id} aria-label={`${copy.work} ${i + 1}`}>
+                <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={`${copy.labels[i]} – ${lang === 'cs' ? 'ukázka videa' : 'video sample'}`} loading="lazy" width="480" height="360" />
+                <span class="aftermovie-video__play" aria-hidden="true"></span>
+              </button>
+              <p class="aftermovies-page__video-label">{copy.labels[i]}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="aftermovies-page__detail">{copy.detail}</p>
+        <p class="aftermovies-page__back">{copy.back}</p>
+      </section>
+
+      <section class="aftermovies-page__offer">
+        <h2 class="aftermovies-page__heading">{copy.offer}</h2>
+        <div class="aftermovies-page__text-grid">
+          {copy.categories.map(([heading, text]) => (
+            <article><h3>{heading}</h3><p>{text}</p></article>
+          ))}
+        </div>
+      </section>
+
+      <section class="aftermovies-page__offer aftermovies-page__formats">
+        <h2 class="aftermovies-page__heading">{copy.deliverables}</h2>
+        <div class="aftermovies-page__text-grid">
+          {copy.items.map(([heading, text]) => (
+            <article><h3>{heading}</h3><p>{text}</p></article>
+          ))}
+        </div>
+        <p class="aftermovies-page__detail">{copy.extra}</p>
+      </section>
+
+      <section class="aftermovies-page__area">
+        <h2 class="aftermovies-page__heading">{copy.areaTitle}</h2>
+        <p>{copy.area}</p>
+      </section>
+
+      <div class="aftermovies-page__bottom">
+        <div><h2>{copy.ctaLead}</h2><p>{copy.ctaText}</p></div>
+        <a class="btn btn--solid" href={paths.contact[lang]}>{copy.cta}</a>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="aftermovie-player" aria-label={copy.work}>
+    <button class="aftermovie-player__close" type="button" aria-label={lang === 'cs' ? 'Zavřít video' : 'Close video'}>×</button>
+    <div class="aftermovie-player__frame"></div>
+  </dialog>
+
+  <script>
+    const dialog = document.querySelector<HTMLDialogElement>('.aftermovie-player');
+    const frame = dialog?.querySelector('.aftermovie-player__frame');
+    const close = () => { if (frame) frame.innerHTML = ''; dialog?.close(); };
+    document.querySelectorAll<HTMLButtonElement>('.aftermovie-video').forEach((button) => {
+      button.addEventListener('click', () => {
+        const id = button.dataset.yt;
+        if (!id || !dialog || !frame || !/^[\w-]{11}$/.test(id)) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+        iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+        iframe.allowFullscreen = true;
+        iframe.title = button.getAttribute('aria-label') ?? '';
+        iframe.style.cssText = 'display:block;width:100%;height:100%;border:0;';
+        frame.replaceChildren(iframe);
+        dialog.showModal();
+      });
+    });
+    dialog?.querySelector('.aftermovie-player__close')?.addEventListener('click', close);
+    dialog?.addEventListener('close', () => { if (frame) frame.innerHTML = ''; });
+    dialog?.addEventListener('click', (event) => { if (event.target === dialog) close(); });
+  </script>
+</Base>
+
+<style>
+  .aftermovies-page {
+    position: relative;
+    min-height: 100svh;
+    padding-block: clamp(8rem, 15vw, 11rem) 5rem;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .aftermovies-page__glow {
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    background:
+      radial-gradient(40% 45% at 85% 15%, rgba(229, 51, 42, .18), transparent 70%),
+      radial-gradient(45% 55% at 5% 95%, rgba(120, 24, 20, .22), transparent 70%);
+    pointer-events: none;
+  }
+  .aftermovies-page__content { position: relative; }
+  .aftermovies-page__eyebrow {
+    margin: 0 0 1.4rem;
+    color: var(--muted);
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .aftermovies-page__title {
+    max-width: 62rem;
+    font-size: clamp(2.8rem, 8vw, 6.8rem);
+    line-height: .98;
+  }
+  .aftermovies-page__intro {
+    max-width: 46rem;
+    margin-top: 1.5rem;
+    color: rgba(236, 233, 228, .84);
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    line-height: 1.6;
+  }
+  .aftermovies-page__cta { margin-top: 1.8rem; }
+  .aftermovies-page__work { margin-top: clamp(4rem, 9vw, 7rem); }
+  .aftermovies-page__heading {
+    margin-bottom: 1.5rem;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    line-height: 1;
+  }
+  .aftermovies-page__videos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 3vw, 2rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .aftermovie-video {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #111;
+    cursor: pointer;
+  }
+  .aftermovie-video img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform .45s ease, opacity .3s ease;
+  }
+  .aftermovie-video:hover img { transform: scale(1.035); opacity: .8; }
+  .aftermovie-video__play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(11,11,12,.35);
+  }
+  .aftermovie-video__play::after {
+    content: '';
+    position: absolute;
+    left: 1.4rem;
+    top: 1.05rem;
+    border-top: .65rem solid transparent;
+    border-bottom: .65rem solid transparent;
+    border-left: .9rem solid white;
+  }
+  .aftermovies-page__video-label {
+    margin-top: .65rem;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+  .aftermovies-page__detail, .aftermovies-page__back {
+    max-width: 46rem;
+    line-height: 1.7;
+  }
+  .aftermovies-page__detail { margin-top: 1.5rem; }
+  .aftermovies-page__back { margin-top: .5rem; color: var(--muted); font-size: .95rem; }
+  .aftermovies-page__offer, .aftermovies-page__area {
+    margin-top: clamp(3rem, 7vw, 5rem);
+    padding-top: 1.8rem;
+    border-top: 1px solid var(--line);
+  }
+  .aftermovies-page__text-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2rem;
+    max-width: 58rem;
+  }
+  .aftermovies-page__text-grid h3 { margin-bottom: .45rem; font-size: 1.15rem; }
+  .aftermovies-page__text-grid p, .aftermovies-page__area p {
+    color: rgba(236,233,228,.84);
+    line-height: 1.65;
+  }
+  .aftermovies-page__formats { margin-top: 3rem; }
+  .aftermovies-page__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+    padding-top: 1.8rem;
+    border-top: 1px solid var(--line);
+  }
+  .aftermovies-page__bottom h2 { margin-bottom: .65rem; font-size: clamp(1.5rem, 3vw, 2.2rem); }
+  .aftermovies-page__bottom p { max-width: 42rem; color: var(--muted); line-height: 1.6; }
+  .aftermovie-player {
+    width: min(92vw, 70rem);
+    max-width: none;
+    max-height: 92vh;
+    padding: 3rem 0 0;
+    border: 1px solid var(--line);
+    background: #080809;
+    color: white;
+    overflow: visible;
+  }
+  .aftermovie-player::backdrop { background: rgba(0,0,0,.88); }
+  .aftermovie-player__close {
+    position: absolute;
+    top: .4rem;
+    right: .8rem;
+    border: 0;
+    background: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+  }
+  .aftermovie-player__frame { aspect-ratio: 16 / 9; }
+  .aftermovie-player__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+  @media (max-width: 650px) {
+    .aftermovies-page__videos, .aftermovies-page__text-grid { grid-template-columns: 1fr; }
+    .aftermovies-page__bottom { align-items: flex-start; flex-direction: column; }
+  }
+</style>
