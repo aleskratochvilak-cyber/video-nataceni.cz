@@ -21,7 +21,7 @@ const copy = {
       ['Kulturní a tematické festivaly', 'Folklorní setkání, tradiční hry, koncerty, vystoupení a vícedenní festivalové programy.'],
       ['Komunitní a rodinné akce', 'Lampionové průvody, sousedská setkání a programy pořádané městy, obcemi a městskými částmi.']
     ],
-    deliverables: 'Co může výsledné video obsahovat',
+    deliverables: 'Co pro vás natočíme',
     items: [
       ['Aftermovie', 'Dynamický sestřih zachycující atmosféru a nejzajímavější okamžiky akce.'],
       ['Reportáž', 'Přehlednější zachycení programu, účastníků a důležitých momentů.'],
@@ -54,7 +54,7 @@ const copy = {
       ['Cultural and themed festivals', 'Folklore gatherings, traditional games, concerts, performances and multi-day festival programmes.'],
       ['Community and family events', 'Lantern parades, neighbourhood gatherings and events organized by towns, municipalities and city districts.']
     ],
-    deliverables: 'Video formats',
+    deliverables: 'What we can film for you',
     items: [
       ['Aftermovie', 'A dynamic edit capturing the atmosphere and highlights of an event.'],
       ['Event report', 'A broader overview of the programme, participants and key moments.'],
@@ -152,7 +152,7 @@ const videos = [
     document.querySelectorAll<HTMLButtonElement>('.aftermovie-video').forEach((button) => {
       button.addEventListener('click', () => {
         const id = button.dataset.yt;
-        if (!id || !dialog || !frame || !/^[\w-]{11}$/.test(id)) return;
+        if (!id || !dialog || !frame || !/^[\\w-]{11}$/.test(id)) return;
         const iframe = document.createElement('iframe');
         iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
         iframe.allow = 'autoplay; fullscreen; picture-in-picture';
