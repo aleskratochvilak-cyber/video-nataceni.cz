@@ -62,7 +62,7 @@ export const content: Record<Lang, Content> = {
 			description:
 				'Tvoříme svatební videa, firemní spoty a eventové záznamy, které zaujmou emoce i klienty. Kameraman, videomaker, producent.',
 		},
-		nav: { services: 'Služby', work: 'Tvorba', about: 'O nás', blog: 'Blog', faq: 'FAQ', contact: 'Kontakt', menu: 'Menu', close: 'Zavřít' },
+		nav: { services: 'Služby', work: 'Portfolio', about: 'O nás', blog: 'Blog', faq: 'FAQ', contact: 'Kontakt', menu: 'Menu', close: 'Zavřít' },
 		hero: {
 			kicker: 'Kameraman · Videomaker · Produkce',
 			line1: 'Videa, která',
@@ -112,7 +112,7 @@ export const content: Record<Lang, Content> = {
 		},
 		clients: { label: 'Klienti' },
 		work: {
-			heading: 'Tvorba',
+			heading: 'Portfolio',
 			play: 'Přehrát',
 			video: 'Ukázka',
 			close: 'Zavřít video',
