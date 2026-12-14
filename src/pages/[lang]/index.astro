@@ -98,7 +98,6 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 				projectSections.map((sec) => (
 					<div class="work__group" id={sec.id}>
 						<h3 class="work__title reveal">{sec.title[lang]}</h3>
-						{sec.description && <p class="work__description reveal">{sec.description[lang]}</p>}
 						<ul class="grid">
 							{sec.videos.map((id, i) => (
 								<li class="reveal">
@@ -501,7 +500,8 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 
 	/* Work */
 	.work {
-		background: var(--bg-raised);
+		background: var(--bg);
+		padding-top: clamp(2rem, 4vw, 3rem);
 	}
 	.work__head {
 		display: flex;
@@ -511,7 +511,8 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 		gap: 0.5rem 2rem;
 	}
 	.work__head .h2 {
-		margin-bottom: 2rem;
+		font-size: clamp(1.8rem, 4vw, 3rem);
+		margin-bottom: 1.25rem;
 	}
 	.work__group {
 		margin-top: clamp(2.5rem, 6vw, 4rem);
