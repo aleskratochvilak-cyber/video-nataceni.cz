@@ -61,10 +61,7 @@ export const projectSections: ProjectSection[] = [
 			'259ocAg6GoI',
 			'dW1FZ62HjT8',
 			'7RR1ZmXlvIc',
-			'9E6mF6z2eMA',
-			'X3Nv-IdeOgw',
 			'gNBpqrUidkQ',
-			'ytNVXhqyhW0',
 		],
 	},
 ];
