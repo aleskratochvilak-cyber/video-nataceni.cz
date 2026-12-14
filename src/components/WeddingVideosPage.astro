@@ -149,8 +149,8 @@ const videos = ['bJ5k_tBmGE0', 'nPUO2rg4I4s'];
   .wedding-page__section p, .wedding-page__area p { max-width: 48rem; margin-top: 1rem; color: var(--muted); line-height: 1.7; }
   .wedding-page__videos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
   .wedding-page__videos figure { margin: 0; min-width: 0; }
-  .wedding-video { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 0; background: #111; cursor: pointer; }
-  .wedding-video img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; transition: transform .4s ease, opacity .3s ease; }
+  .wedding-video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; border: 0; background: #111; cursor: pointer; }
+  .wedding-video img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease, opacity .3s ease; }
   .wedding-video:hover img { transform: scale(1.03); opacity: .8; }
   .wedding-video span { position: absolute; left: 50%; top: 50%; width: 3.5rem; height: 3.5rem; border: 1px solid white; border-radius: 50%; transform: translate(-50%,-50%); background: rgba(0,0,0,.35); }
   .wedding-video span::after { content: ''; position: absolute; left: 1.4rem; top: 1.05rem; border-top: .65rem solid transparent; border-bottom: .65rem solid transparent; border-left: .9rem solid white; }
@@ -161,7 +161,6 @@ const videos = ['bJ5k_tBmGE0', 'nPUO2rg4I4s'];
   @media(max-width:650px) {
     .wedding-page__videos { grid-template-columns: 1fr; gap: 1.2rem; }
     .wedding-video { border-radius: .25rem; }
-    .wedding-video img { aspect-ratio: 16 / 9; }
     .wedding-video span { width: 2.8rem; height: 2.8rem; }
     .wedding-video span::after { left: 1.12rem; top: .82rem; border-top-width: .55rem; border-bottom-width: .55rem; border-left-width: .72rem; }
     .wedding-page__videos figcaption { margin-top: .5rem; }
