@@ -18,8 +18,6 @@ const copy = {
   healthcareText3:'Připravujeme videa, která představují zdravotnická zařízení, jejich týmy a služby, přibližují odborná témata nebo srozumitelně vysvětlují léčebné a rehabilitační postupy. Důraz klademe na důvěryhodné zpracování, srozumitelnost a citlivý přístup k tématu.',
   formats:'Co můžeme natočit',
   items:['Videopodcasty a pravidelné pořady na libovolné téma','Rozhovory s lékaři, odborníky a specialisty','Edukační a informační videa','Prezentace klinik, nemocnic a zdravotnických zařízení','Příběhy pacientů a zdravotnického personálu','Videa z oblasti rehabilitace, fyzioterapie a zdravotní péče','Krátké výřezy a Reels pro sociální sítě'],
-  process:'Obraz, zvuk i finální střih',
-  processText:'Přizpůsobíme techniku a rozsah produkce prostoru, počtu účastníků i charakteru pořadu. Zajistíme záznam jedné či více kamer, kvalitní zvuk, střih celých epizod i kratších klipů pro web a sociální sítě.',
   areaTitle:'Kde natáčíme',
   area:'Natáčíme především v Praze a Středočeském kraji, po dohodě také v dalších regionech České republiky.',
   cta:'Probrat videopodcast nebo video',
@@ -39,8 +37,6 @@ const copy = {
   healthcareText3:'We create videos presenting healthcare facilities, their teams and services, explaining specialist topics and making treatment or rehabilitation approaches easier to understand. We focus on clear, credible production and a sensitive approach to each subject.',
   formats:'What we can film',
   items:['Video podcasts and regular programmes on any topic','Interviews with doctors, experts and specialists','Educational and informational videos','Presentations of clinics, hospitals and healthcare providers','Stories of patients and healthcare professionals','Videos about rehabilitation, physiotherapy and healthcare','Short clips and Reels for social media'],
-  process:'Filming, sound and editing',
-  processText:'We adapt the equipment and production scale to the location, number of participants and format. We can provide single- or multi-camera recording, professional sound, full-episode editing and short clips for websites and social media.',
   areaTitle:'Where we film',
   area:'Our main area is Prague and Central Bohemia, with projects in other parts of the Czech Republic by arrangement.',
   cta:'Discuss your video project',
@@ -54,11 +50,10 @@ const videos=['0qCf8TXBEXM','JOhgK4dIp24'];
   <p class="podcast-page__eyebrow">{copy.eyebrow}</p><h1 class="podcast-page__title">{copy.heading}</h1>
   <p class="podcast-page__intro">{copy.intro}</p><a class="btn btn--solid podcast-page__cta" href={paths.contact[lang]}>{copy.cta}</a>
   <section class="podcast-page__section"><h2>{copy.samples}</h2><div class="podcast-page__videos">
-   {videos.map((id,i)=><figure><a class="podcast-video" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer" aria-label={copy.details[i]}><img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={copy.details[i]} loading="lazy" width="480" height="360"/><span aria-hidden="true"></span></a><figcaption>{copy.details[i]}</figcaption></figure>)}
+   {videos.map((id,i)=><figure><div class="podcast-video"><iframe src={`https://www.youtube-nocookie.com/embed/${id}`} title={copy.details[i]} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption>{copy.details[i]}</figcaption></figure>)}
   </div></section>
   <section class="podcast-page__section"><h2>{copy.healthcare}</h2><p>{copy.healthcareText}</p><p>{copy.healthcareText2}</p><p>{copy.healthcareText3}</p></section>
   <section class="podcast-page__section"><h2>{copy.formats}</h2><ul>{copy.items.map(item=><li>{item}</li>)}</ul></section>
-  <section class="podcast-page__section"><h2>{copy.process}</h2><p>{copy.processText}</p></section>
   <div class="podcast-page__bottom"><p>{copy.area}</p><a class="btn btn--solid" href={paths.contact[lang]}>{copy.cta}</a></div>
   <p class="podcast-page__portfolio">{copy.portfolio} <a href={`${paths.home[lang]}#tvorba`}>{lang==='cs'?'Zobrazit portfolio':'View portfolio'}</a></p>
  </div></section>
@@ -72,9 +67,7 @@ const videos=['0qCf8TXBEXM','JOhgK4dIp24'];
 .podcast-page__section h2{margin-bottom:1.4rem;font-size:clamp(2rem,5vw,3.5rem);line-height:1}
 .podcast-page__section p{max-width:49rem;margin-top:1rem;color:var(--muted);line-height:1.7}
 .podcast-page__videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}.podcast-page__videos figure{margin:0;min-width:0}
-.podcast-video{position:relative;display:block;overflow:hidden;background:#111}.podcast-video img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .4s ease,opacity .3s ease}
-.podcast-video:hover img{transform:scale(1.03);opacity:.8}.podcast-video span{position:absolute;left:50%;top:50%;width:3.5rem;height:3.5rem;border:1px solid white;border-radius:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.35)}
-.podcast-video span::after{content:'';position:absolute;left:1.4rem;top:1.05rem;border-top:.65rem solid transparent;border-bottom:.65rem solid transparent;border-left:.9rem solid white}
+.podcast-video{position:relative;display:block;overflow:hidden;background:#111;aspect-ratio:16/9;width:100%}.podcast-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .podcast-page__videos figcaption{margin-top:.7rem;color:var(--muted);font-size:.95rem}
 .podcast-page__section ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 2rem;max-width:58rem;margin:0;padding-left:1.2rem;line-height:1.6}
 .podcast-page__bottom{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line)}
