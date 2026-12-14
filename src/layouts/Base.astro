@@ -27,11 +27,11 @@ const c = content[lang];
 const other = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
 const home = paths.home[lang];
 const links = [
-	{ href: paths.weddings[lang], label: lang === 'cs' ? 'Svatební videa' : 'Wedding videos' },
 	{ href: paths.aftermovies[lang], label: lang === 'cs' ? 'Aftermovie' : 'Aftermovies' },
-	{ href: paths.events[lang], label: lang === 'cs' ? 'Konference a firemní akce' : 'Conferences & corporate events' },
+	{ href: paths.weddings[lang], label: lang === 'cs' ? 'Svatební videa' : 'Wedding videos' },
+	{ href: paths.events[lang], label: lang === 'cs' ? 'Firemní videa a konference' : 'Corporate videos & conferences' },
+	{ href: paths.videoPodcasts[lang], label: lang === 'cs' ? 'Videopodcasty' : 'Video podcasts' },
 	{ href: paths.municipalities[lang], label: lang === 'cs' ? 'Videa pro města a obce' : 'Videos for towns and municipalities' },
-	{ href: `${home}#tvorba`, label: c.nav.work },
 	{ href: `${home}#o-nas`, label: c.nav.about },
 	{ href: paths.contact[lang], label: c.nav.contact },
 ];
@@ -380,10 +380,11 @@ const links = [
 		align-self: flex-start; /* link is only as wide as its text, not the full row */
 		font-family: var(--display);
 		font-weight: 700;
-		font-size: clamp(2.35rem, 8vw, 4rem);
+		font-size: clamp(1.05rem, 4.6vw, 3.2rem);
 		text-transform: uppercase;
-		line-height: 1;
+		line-height: 1.12;
 		letter-spacing: 0.005em;
+		white-space: nowrap;
 	}
 	.sheet a:hover {
 		color: var(--accent);
