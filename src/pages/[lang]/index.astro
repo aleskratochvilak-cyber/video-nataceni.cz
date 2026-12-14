@@ -97,6 +97,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 				projectSections.map((sec) => (
 					<div class="work__group" id={sec.id}>
 						<h3 class="work__title reveal">{sec.title[lang]}</h3>
+						{sec.description && <p class="work__description reveal">{sec.description[lang]}</p>}
 						<ul class="grid">
 							{sec.videos.map((id, i) => (
 								<li class="reveal">
