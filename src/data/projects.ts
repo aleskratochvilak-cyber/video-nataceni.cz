@@ -24,6 +24,11 @@ export const projectSections: ProjectSection[] = [
 		videos: ['WR7tUhXTH6c', 'oxQrtq5ykog'],
 	},
 	{
+		id: 'reels-shorts',
+		title: { cs: 'Reels / Shorts', en: 'Reels / Shorts' },
+		videos: ['1GO-WJw-Eoo', 'XibOn15tTQE', 'yV7MQCSLVMM'],
+	},
+	{
 		id: 'sportovni-akce',
 		title: { cs: 'Sportovní akce', en: 'Sports events' },
 		videos: ['oZxsMxNDnyQ', '_VfmD4miTNg'],
