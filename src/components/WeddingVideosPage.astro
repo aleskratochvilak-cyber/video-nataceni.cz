@@ -156,5 +156,15 @@ const videos = ['bJ5k_tBmGE0', 'nPUO2rg4I4s'];
   .wedding-page__bottom { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
   .wedding-page__bottom p { color: var(--muted); }
   .wedding-page__bottom a:not(.btn) { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .2em; }
-  @media(max-width:650px) { .wedding-page__videos { grid-template-columns: 1fr; } .wedding-page__bottom { align-items: flex-start; flex-direction: column; } }
+  @media(max-width:650px) {
+    .wedding-page__videos { grid-template-columns: 1fr; gap: 1.2rem; }
+    .wedding-video { border-radius: .25rem; }
+    .wedding-video img { aspect-ratio: 16 / 9; }
+    .wedding-video span { width: 2.8rem; height: 2.8rem; }
+    .wedding-video span::after { left: 1.12rem; top: .82rem; border-top-width: .55rem; border-bottom-width: .55rem; border-left-width: .72rem; }
+    .wedding-page__videos figcaption { margin-top: .5rem; }
+    .wedding-player { width: calc(100vw - 1rem); max-height: 90dvh; padding-top: 2.6rem; }
+    .wedding-player__close { top: .2rem; right: .6rem; }
+    .wedding-page__bottom { align-items: flex-start; flex-direction: column; }
+  }
 </style>
