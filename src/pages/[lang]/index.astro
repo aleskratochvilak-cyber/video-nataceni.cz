@@ -60,9 +60,8 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 	</section>
 
 	<!-- SERVICES -->
-	<section class="section" id="sluzby">
+	<section class="section services-section" id="sluzby">
 		<div class="wrap">
-			<h2 class="h2 reveal">{c.services.heading}</h2>
 			<ol class="services">
 				{
 					c.services.items.map((s, i) => (
@@ -71,6 +70,8 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 							<h3 class="svc__t">{s.title}</h3>
 							<div class="svc__b">
 								<p>{s.text}</p>
+								{s.link && <p class="svc__link"><a href={s.link.href}>{s.link.label} →</a></p>}
+								<p class="svc__extra">{lang === 'cs' ? 'Podle projektu zajistíme také letecké záběry dronem.' : 'Aerial drone footage is also available, depending on the project.'}</p>
 								<ul class="tags">
 									{s.tags.map((t) => (
 										<li>{t}</li>
@@ -461,6 +462,10 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 		border-bottom: 1px solid var(--line);
 		transition: background 0.4s var(--ease);
 	}
+	.services-section { padding-block: clamp(2.5rem, 5vw, 4rem); }
+	.svc__link { margin-top: .75rem; }
+	.svc__link a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .2em; }
+	.svc__extra { margin-top: .5rem; font-size: .9rem; }
 	.svc:hover {
 		background: linear-gradient(90deg, rgba(229, 51, 42, 0.07), transparent 70%);
 	}
