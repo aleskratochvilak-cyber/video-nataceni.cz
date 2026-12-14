@@ -99,9 +99,9 @@ export const content: Record<Lang, Content> = {
 					tags: ['letecké záběry', 'dron 4K', 'festivaly a krajina'],
 				},
 				{
-					title: 'Střih a postprodukce',
-					text: 'Střih, barevné korekce, zvuk a titulky. Finální zpracování přizpůsobíme účelu videa i platformě, na které bude použito.',
-					tags: ['střih a dramaturgie', 'color grading', 'mastering zvuku'],
+					title: 'Reels a krátká videa pro sociální sítě',
+					text: 'Kromě výsledného aftermovie připravíme také krátká videa pro Instagram Reels, Facebook nebo YouTube Shorts. Přímo na místě zachytíme aktuální dění, sestříháme dynamické výstupy a můžeme je publikovat už během akce.',
+					tags: ['Instagram Reels', 'YouTube Shorts', 'publikování během akce'],
 				},
 				{
 					title: 'Propagační PR videa pro města a obce',
@@ -209,9 +209,9 @@ export const content: Record<Lang, Content> = {
 					tags: ['aerial footage', '4K drone', 'festivals and landscapes'],
 				},
 				{
-					title: 'Editing and post-production',
-					text: 'Editing, color correction, sound and subtitles, tailored to the purpose of the video and the platform where it will be published.',
-					tags: ['editing and storytelling', 'color grading', 'audio mastering'],
+					title: 'Reels and short-form social videos',
+					text: 'Alongside the final aftermovie, we create short videos for Instagram Reels, Facebook and YouTube Shorts. We capture the action on site, edit dynamic clips and can publish them while the event is still underway.',
+					tags: ['Instagram Reels', 'YouTube Shorts', 'live event content'],
 				},
 				{
 					title: 'Promotional PR videos for towns and municipalities',
