@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import { paths, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const copy = {
+  cs: {
+    title: 'Propagační videa pro města a obce | Praha a Středočeský kraj',
+    description: 'Tvorba propagačních a PR videí pro města, městské části a obce. Představíme místní projekty, zajímavá místa, služby i život v samosprávě.',
+    eyebrow: 'PROPAGAČNÍ A PR VIDEA · MĚSTA · OBCE',
+    heading: 'Videa, která představí vaše město',
+    intro: 'Pomáháme městům, městským částem a obcím představit jejich projekty, zajímavá místa, služby i každodenní život. Připravíme reprezentativní video pro web, sociální sítě, prezentace i další komunikaci s veřejností.',
+    sample: 'Ukázka realizace',
+    detail: 'Propagační video pro městskou část Praha 14.',
+    approach: 'Co může video představit',
+    items: ['Život a atmosféru města nebo městské části', 'Veřejné projekty, investice a proměny veřejného prostoru', 'Místní kulturní, sportovní a komunitní dění', 'Služby, zajímavá místa a důvody, proč zde žít nebo navštívit'],
+    process: 'Od námětu po hotové video',
+    processText: 'Rozsah natáčení přizpůsobíme cíli projektu. Zajistíme přípravu, natáčení, případně letecké záběry dronem, střih i finální výstupy v podobách vhodných pro web a sociální sítě.',
+    area: 'Působíme především v Praze a Středočeském kraji, po dohodě také v dalších regionech.',
+    cta: 'Probrat váš projekt',
+    portfolio: 'Další ukázky najdete v portfoliu.'
+  },
+  en: {
+    title: 'Promotional Videos for Towns and Municipalities | Czechia',
+    description: 'Promotional and PR video production for towns, city districts and municipalities. Presenting local projects, places, services and community life.',
+    eyebrow: 'PROMOTIONAL & PR VIDEOS · TOWNS · MUNICIPALITIES',
+    heading: 'Video that brings your town to life',
+    intro: 'We help towns, city districts and municipalities present their projects, local places, services and everyday community life. We create representative videos for websites, social media, presentations and public communication.',
+    sample: 'Selected project',
+    detail: 'Promotional video for Prague 14 city district.',
+    approach: 'What your video can showcase',
+    items: ['The character and everyday life of your town or district', 'Public projects, investment and improvements to public spaces', 'Local cultural, sporting and community events', 'Services, local highlights and reasons to live in or visit the area'],
+    process: 'From concept to finished film',
+    processText: 'The production is tailored to your goals. We can provide planning, filming, aerial drone footage where suitable, editing and final versions for websites and social media.',
+    area: 'Our main area is Prague and Central Bohemia, with projects in other regions by arrangement.',
+    cta: 'Discuss your project',
+    portfolio: 'More examples are available in our portfolio.'
+  }
+}[lang];
+const videoId = 'rRz8V0_ts_k';
+---
+
+<Base lang={lang} title={copy.title} description={copy.description} alt={paths.municipalities}>
+  <section class="municipal-page">
+    <div class="wrap municipal-page__content">
+      <p class="municipal-page__eyebrow">{copy.eyebrow}</p>
+      <h1 class="municipal-page__title">{copy.heading}</h1>
+      <p class="municipal-page__intro">{copy.intro}</p>
+      <a class="btn btn--solid municipal-page__cta" href={paths.contact[lang]}>{copy.cta}</a>
+
+      <section class="municipal-page__sample">
+        <h2>{copy.sample}</h2>
+        <button class="municipal-video" type="button" data-yt={videoId} aria-label={copy.detail}>
+          <img src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`} alt={copy.detail} loading="lazy" width="480" height="360" />
+          <span aria-hidden="true"></span>
+        </button>
+        <p>{copy.detail}</p>
+      </section>
+
+      <section class="municipal-page__section">
+        <h2>{copy.approach}</h2>
+        <ul>{copy.items.map((item) => <li>{item}</li>)}</ul>
+      </section>
+
+      <section class="municipal-page__section">
+        <h2>{copy.process}</h2>
+        <p>{copy.processText}</p>
+      </section>
+
+      <div class="municipal-page__bottom">
+        <p>{copy.area}</p>
+        <a class="btn btn--solid" href={paths.contact[lang]}>{copy.cta}</a>
+      </div>
+      <p class="municipal-page__portfolio">{copy.portfolio} <a href={`${paths.home[lang]}#tvorba`}>{lang === 'cs' ? 'Zobrazit portfolio' : 'View portfolio'}</a></p>
+    </div>
+  </section>
+
+  <dialog class="municipal-player" aria-label={copy.sample}>
+    <button class="municipal-player__close" type="button" aria-label={lang === 'cs' ? 'Zavřít video' : 'Close video'}>×</button>
+    <div class="municipal-player__frame"></div>
+  </dialog>
+
+  <script>
+    const dialog = document.querySelector<HTMLDialogElement>('.municipal-player');
+    const frame = dialog?.querySelector('.municipal-player__frame');
+    const close = () => { if (frame) frame.innerHTML = ''; dialog?.close(); };
+    document.querySelector<HTMLButtonElement>('.municipal-video')?.addEventListener('click', (button) => {
+      const id = (button.currentTarget as HTMLButtonElement).dataset.yt;
+      if (!id || !dialog || !frame || !/^[\\w-]{11}$/.test(id)) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.title = (button.currentTarget as HTMLButtonElement).getAttribute('aria-label') ?? '';
+      frame.replaceChildren(iframe);
+      dialog.showModal();
+    });
+    dialog?.querySelector('.municipal-player__close')?.addEventListener('click', close);
+    dialog?.addEventListener('close', () => { if (frame) frame.innerHTML = ''; });
+    dialog?.addEventListener('click', (event) => { if (event.target === dialog) close(); });
+  </script>
+</Base>
+
+<style>
+  .municipal-page { position: relative; min-height: 100svh; padding-block: clamp(8rem, 15vw, 11rem) 5rem; overflow: hidden; }
+  .municipal-page__content { position: relative; }
+  .municipal-page__eyebrow { margin: 0 0 1.4rem; color: var(--muted); font-family: var(--display); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .municipal-page__title { max-width: 62rem; font-size: clamp(2.8rem, 8vw, 6.8rem); line-height: .98; }
+  .municipal-page__intro { max-width: 43rem; margin-top: 1.5rem; color: rgba(236,233,228,.84); font-size: clamp(1.05rem,2vw,1.25rem); line-height: 1.6; }
+  .municipal-page__cta { margin-top: 1.8rem; }
+  .municipal-page__sample, .municipal-page__section { margin-top: clamp(3.5rem,8vw,6rem); padding-top: 1.8rem; border-top: 1px solid var(--line); }
+  .municipal-page__sample h2, .municipal-page__section h2 { margin-bottom: 1.4rem; font-size: clamp(2rem,5vw,3.5rem); line-height: 1; }
+  .municipal-video { position: relative; display: block; width: min(100%, 56rem); padding: 0; border: 1px solid var(--line); background: #111; cursor: pointer; overflow: hidden; }
+  .municipal-video img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; transition: transform .45s ease, opacity .3s ease; }
+  .municipal-video:hover img { transform: scale(1.03); opacity: .8; }
+  .municipal-video span { position: absolute; left: 50%; top: 50%; width: 3.5rem; height: 3.5rem; border: 1px solid white; border-radius: 50%; transform: translate(-50%,-50%); background: rgba(0,0,0,.35); }
+  .municipal-video span::after { content: ''; position: absolute; left: 1.4rem; top: 1.05rem; border-top: .65rem solid transparent; border-bottom: .65rem solid transparent; border-left: .9rem solid white; }
+  .municipal-page__sample > p, .municipal-page__section > p { margin-top: 1rem; max-width: 46rem; color: var(--muted); line-height: 1.7; }
+  .municipal-page__section ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem 2rem; max-width: 55rem; margin: 0; padding-left: 1.2rem; line-height: 1.6; }
+  .municipal-page__bottom { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .municipal-page__bottom p, .municipal-page__portfolio { color: var(--muted); }
+  .municipal-page__portfolio { margin-top: 1.5rem; font-size: .95rem; }
+  .municipal-page__portfolio a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .2em; }
+  .municipal-player { width: min(92vw,70rem); max-width: none; padding: 3rem 0 0; border: 1px solid var(--line); background: #080809; color: white; overflow: visible; }
+  .municipal-player::backdrop { background: rgba(0,0,0,.88); }
+  .municipal-player__close { position: absolute; top: .4rem; right: .8rem; border: 0; background: none; color: white; font-size: 2rem; cursor: pointer; }
+  .municipal-player__frame { aspect-ratio: 16/9; }
+  .municipal-player__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+  @media(max-width:650px) { .municipal-page__section ul { grid-template-columns: 1fr; } .municipal-page__bottom { align-items: flex-start; flex-direction: column; } }
+</style>
