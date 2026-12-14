@@ -55,10 +55,10 @@ const videos = ['bJ5k_tBmGE0', 'nPUO2rg4I4s'];
         <div class="wedding-page__videos">
           {videos.map((id, i) => (
             <figure>
-              <a class="wedding-video" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer" aria-label={copy.details[i]}>
+              <button class="wedding-video" type="button" data-yt={id} aria-label={copy.details[i]}>
                 <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={copy.details[i]} loading="lazy" width="480" height="360" />
                 <span aria-hidden="true"></span>
-              </a>
+              </button>
               <figcaption>{copy.details[i]}</figcaption>
             </figure>
           ))}
@@ -82,9 +82,60 @@ const videos = ['bJ5k_tBmGE0', 'nPUO2rg4I4s'];
       </div>
     </div>
   </section>
+  <dialog class="wedding-player" aria-label={copy.sample}>
+    <button class="wedding-player__close" type="button" aria-label={lang === 'cs' ? 'Zavřít video' : 'Close video'}>×</button>
+    <div class="wedding-player__frame"></div>
+  </dialog>
+
+  <script>
+    const dialog = document.querySelector<HTMLDialogElement>('.wedding-player');
+    const frame = dialog?.querySelector('.wedding-player__frame');
+    const close = () => { if (frame) frame.innerHTML = ''; dialog?.close(); };
+    document.querySelectorAll<HTMLButtonElement>('.wedding-video').forEach((button) => {
+      button.addEventListener('click', () => {
+        const id = button.dataset.yt;
+        if (!id || !dialog || !frame || !/^[\\w-]{11}$/.test(id)) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+        iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+        iframe.allowFullscreen = true;
+        iframe.title = button.getAttribute('aria-label') ?? '';
+        iframe.style.cssText = 'display:block;width:100%;height:100%;border:0;';
+        frame.replaceChildren(iframe);
+        dialog.showModal();
+      });
+    });
+    dialog?.querySelector('.wedding-player__close')?.addEventListener('click', close);
+    dialog?.addEventListener('close', () => { if (frame) frame.innerHTML = ''; });
+    dialog?.addEventListener('click', (event) => { if (event.target === dialog) close(); });
+  </script>
+
 </Base>
 
 <style>
+  .wedding-player {
+    width: min(92vw, 70rem);
+    max-width: none;
+    max-height: 92vh;
+    padding: 3rem 0 0;
+    border: 1px solid var(--line);
+    background: #080809;
+    color: white;
+    overflow: visible;
+  }
+  .wedding-player::backdrop { background: rgba(0,0,0,.88); }
+  .wedding-player__close {
+    position: absolute;
+    top: .4rem;
+    right: .8rem;
+    border: 0;
+    background: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+  }
+  .wedding-player__frame { aspect-ratio: 16 / 9; }
+  .wedding-player__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
   .wedding-page { min-height: 100svh; padding-block: clamp(8rem, 15vw, 11rem) 5rem; }
   .wedding-page__content { position: relative; }
   .wedding-page__eyebrow { margin: 0 0 1.4rem; color: var(--muted); font-family: var(--display); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
@@ -96,7 +147,7 @@ const videos = ['bJ5k_tBmGE0', 'nPUO2rg4I4s'];
   .wedding-page__section p, .wedding-page__area p { max-width: 48rem; margin-top: 1rem; color: var(--muted); line-height: 1.7; }
   .wedding-page__videos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
   .wedding-page__videos figure { margin: 0; min-width: 0; }
-  .wedding-video { position: relative; display: block; overflow: hidden; background: #111; }
+  .wedding-video { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 0; background: #111; cursor: pointer; }
   .wedding-video img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; transition: transform .4s ease, opacity .3s ease; }
   .wedding-video:hover img { transform: scale(1.03); opacity: .8; }
   .wedding-video span { position: absolute; left: 50%; top: 50%; width: 3.5rem; height: 3.5rem; border: 1px solid white; border-radius: 50%; transform: translate(-50%,-50%); background: rgba(0,0,0,.35); }
