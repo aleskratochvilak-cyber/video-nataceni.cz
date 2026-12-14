@@ -15,6 +15,7 @@ export const paths = {
 	home: { cs: withBase('/cs/'), en: withBase('/en/') },
 	contact: { cs: withBase('/cs/kontakt/'), en: withBase('/en/contact/') },
 	events: { cs: withBase('/cs/kameraman-na-akce-a-konference/'), en: withBase('/en/events-and-conferences/') },
+	municipalities: { cs: withBase('/cs/videa-pro-mesta-a-obce/'), en: withBase('/en/videos-for-towns-and-municipalities/') },
 	aftermovies: { cs: withBase('/cs/aftermovie-reportaze-z-akci/'), en: withBase('/en/aftermovies-and-event-films/') },
 	gdpr: { cs: withBase('/cs/gdpr/'), en: withBase('/en/gdpr/') },
 	faq: { cs: withBase('/cs/faq/'), en: withBase('/en/faq/') },
@@ -35,6 +36,7 @@ interface Service {
 	title: string;
 	text: string;
 	tags: string[];
+	link?: { label: string; href: string };
 }
 
 interface Content {
@@ -71,7 +73,7 @@ export const content: Record<Lang, Content> = {
 			cta: 'Nezávazná poptávka',
 		},
 		services: {
-			heading: 'Služby',
+			heading: '',
 			items: [
 				{
 					title: 'Aftermovie a reportáže z akcí',
@@ -85,8 +87,9 @@ export const content: Record<Lang, Content> = {
 				},
 				{
 					title: 'Firemní a propagační videa',
-					text: 'Prezentace firem, produktů a služeb v profesionálním videu. Od prvotního námětu přes natáčení až po finální střih.',
-					tags: ['prezentace firem', 'produktová videa', 'promo spoty'],
+					text: 'Propagační videa pro firmy, města a městské části. Představíme služby, projekty, zajímavá místa i život v obci – od námětu přes natáčení až po finální střih.',
+					link: { label: 'Videa pro města a obce', href: paths.municipalities.cs },
+					tags: ['firemní prezentace', 'propagační videa měst a obcí', 'promo spoty'],
 				},
 				{
 					title: 'Videopodcasty a rozhovory',
@@ -94,19 +97,9 @@ export const content: Record<Lang, Content> = {
 					tags: ['videopodcasty', 'rozhovory', 'odborná videa'],
 				},
 				{
-					title: 'Natáčení dronem',
-					text: 'Letecké záběry, které rozšíří možnosti firemních videí, reportáží, festivalů i prezentací míst a krajiny.',
-					tags: ['letecké záběry', 'dron 4K', 'festivaly a krajina'],
-				},
-				{
 					title: 'Reels a krátká videa pro sociální sítě',
 					text: 'Kromě výsledného aftermovie připravíme také krátká videa pro Instagram Reels, Facebook nebo YouTube Shorts. Přímo na místě zachytíme aktuální dění, sestříháme dynamické výstupy a můžeme je publikovat už během akce.',
 					tags: ['Instagram Reels', 'YouTube Shorts', 'publikování během akce'],
-				},
-				{
-					title: 'Propagační PR videa pro města a obce',
-					text: 'Reprezentativní videa pro města, obce a regiony. Zachytíme místní atmosféru, architekturu, zajímavá místa i každodenní život.',
-					tags: ['propagační video městské části a obce', 'záběry z dronu'],
 				},
 			
 			],
@@ -181,7 +174,7 @@ export const content: Record<Lang, Content> = {
 			cta: 'Get a free quote',
 		},
 		services: {
-			heading: 'Services',
+			heading: '',
 			items: [
 				{
 					title: 'Aftermovies and event reports',
@@ -195,8 +188,9 @@ export const content: Record<Lang, Content> = {
 				},
 				{
 					title: 'Corporate and promotional videos',
-					text: 'Professional videos presenting companies, products and services, from the initial concept and filming to the final edit.',
-					tags: ['company profiles', 'product videos', 'promotional spots'],
+					text: 'Promotional videos for companies, towns and city districts. We present services, projects, local places and community life, from the initial concept to the final edit.',
+					link: { label: 'Videos for towns and municipalities', href: paths.municipalities.en },
+					tags: ['company profiles', 'municipal promotional videos', 'promotional spots'],
 				},
 				{
 					title: 'Video podcasts and interviews',
@@ -204,19 +198,9 @@ export const content: Record<Lang, Content> = {
 					tags: ['video podcasts', 'interviews', 'expert videos'],
 				},
 				{
-					title: 'Drone filming',
-					text: 'Aerial footage that adds another perspective to company videos, event reports, festivals and destination films.',
-					tags: ['aerial footage', '4K drone', 'festivals and landscapes'],
-				},
-				{
 					title: 'Reels and short-form social videos',
 					text: 'Alongside the final aftermovie, we create short videos for Instagram Reels, Facebook and YouTube Shorts. We capture the action on site, edit dynamic clips and can publish them while the event is still underway.',
 					tags: ['Instagram Reels', 'YouTube Shorts', 'live event content'],
-				},
-				{
-					title: 'Promotional PR videos for towns and municipalities',
-					text: 'Promotional films for towns, municipalities and regions, capturing local atmosphere, architecture, landmarks and everyday life.',
-					tags: ['promotional video for city districts and municipalities', 'drone footage'],
 				},
 			
 			],
