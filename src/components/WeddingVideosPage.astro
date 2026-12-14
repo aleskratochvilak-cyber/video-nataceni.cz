@@ -56,7 +56,7 @@ const videos = ['bJ5k_tBmGE0', 'nPUO2rg4I4s'];
           {videos.map((id, i) => (
             <figure>
               <button class="wedding-video" type="button" data-yt={id} aria-label={copy.details[i]}>
-                <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={copy.details[i]} loading="lazy" width="480" height="360" />
+                <img src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`} alt={copy.details[i]} loading="lazy" width="480" height="360" />
                 <span aria-hidden="true"></span>
               </button>
               <figcaption>{copy.details[i]}</figcaption>
@@ -114,14 +114,16 @@ const videos = ['bJ5k_tBmGE0', 'nPUO2rg4I4s'];
 
 <style>
   .wedding-player {
-    width: min(92vw, 70rem);
+    box-sizing: border-box;
+    position: relative;
+    width: min(94vw, 70rem);
     max-width: none;
-    max-height: 92vh;
-    padding: 3rem 0 0;
+    margin: auto;
+    padding: 2.8rem 0 0;
     border: 1px solid var(--line);
     background: #080809;
     color: white;
-    overflow: visible;
+    overflow: hidden;
   }
   .wedding-player::backdrop { background: rgba(0,0,0,.88); }
   .wedding-player__close {
@@ -134,7 +136,7 @@ const videos = ['bJ5k_tBmGE0', 'nPUO2rg4I4s'];
     font-size: 2rem;
     cursor: pointer;
   }
-  .wedding-player__frame { aspect-ratio: 16 / 9; }
+  .wedding-player__frame { width: 100%; aspect-ratio: 16 / 9; }
   .wedding-player__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
   .wedding-page { min-height: 100svh; padding-block: clamp(8rem, 15vw, 11rem) 5rem; }
   .wedding-page__content { position: relative; }
@@ -163,7 +165,7 @@ const videos = ['bJ5k_tBmGE0', 'nPUO2rg4I4s'];
     .wedding-video span { width: 2.8rem; height: 2.8rem; }
     .wedding-video span::after { left: 1.12rem; top: .82rem; border-top-width: .55rem; border-bottom-width: .55rem; border-left-width: .72rem; }
     .wedding-page__videos figcaption { margin-top: .5rem; }
-    .wedding-player { width: calc(100vw - 1rem); max-height: 90dvh; padding-top: 2.6rem; }
+    .wedding-player { width: calc(100vw - 1rem); padding-top: 2.5rem; }
     .wedding-player__close { top: .2rem; right: .6rem; }
     .wedding-page__bottom { align-items: flex-start; flex-direction: column; }
   }
