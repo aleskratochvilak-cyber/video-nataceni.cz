@@ -27,10 +27,6 @@ export const projectSections: ProjectSection[] = [
 	{
 		id: 'reels-shorts',
 		title: { cs: 'Reels / Shorts', en: 'Reels / Shorts' },
-		description: {
-			cs: 'Kromě výsledného aftermovie můžeme připravit také krátká videa pro Instagram Reels, Facebook nebo YouTube Shorts. Přímo na místě zachytíme aktuální dění, sestříháme krátké dynamické výstupy a můžeme je průběžně publikovat na sociálních sítích už během akce. Akce tak žije na sociálních sítích nejen zpětně prostřednictvím aftermovie, ale i v reálném čase.',
-			en: 'Alongside the final aftermovie, we can create short videos for Instagram Reels, Facebook and YouTube Shorts. We capture what is happening on site, edit dynamic clips and can publish them on social media while the event is still underway. This keeps the event visible not only afterwards through the aftermovie, but also in real time.',
-		},
 		videos: ['1GO-WJw-Eoo', 'XibOn15tTQE', 'yV7MQCSLVMM'],
 	},
 	{
