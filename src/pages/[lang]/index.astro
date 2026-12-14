@@ -43,6 +43,8 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 			<p class="hero__sub">{c.hero.sub}</p>
 			<a class="btn btn--solid hero__cta-main" href={paths.contact[lang]}>{c.hero.cta}</a>
 		</div>
+		<div class="wrap hero__rec">
+		</div>
 		<div class="wrap hero__rail">
 			<ul class="formats">
 				{
@@ -367,6 +369,12 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 			display: none;
 		}
 	}
+	.hero__rec {
+		width: 100%;
+		display: flex;
+		justify-content: flex-end;
+		margin-top: clamp(2.5rem, 6vw, 4.5rem);
+	}
 	.hero__rail {
 		width: 100%;
 		display: flex;
@@ -374,7 +382,6 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 		align-items: center;
 		gap: 1rem 2rem;
 		flex-wrap: wrap;
-		margin-top: clamp(2.5rem, 6vw, 4.5rem);
 		padding-block: 1.3rem;
 		border-top: 1px solid var(--line);
 	}
