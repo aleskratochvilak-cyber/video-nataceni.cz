@@ -26,6 +26,7 @@ const fonts = [barlow700, barlow700ext, barlow600, barlow600ext, inter, interExt
 const c = content[lang];
 const other = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
 const home = paths.home[lang];
+const isHome = Astro.url.pathname === home;
 const links = [
 	{ href: paths.aftermovies[lang], label: lang === 'cs' ? 'Aftermovie' : 'Aftermovies' },
 	{ href: paths.weddings[lang], label: lang === 'cs' ? 'Svatební videa' : 'Wedding videos' },
@@ -105,9 +106,12 @@ const links = [
 						</a>
 					))
 				}
-				<button class="burger" data-home={home} aria-expanded="false" aria-controls="sheet" aria-label={c.nav.menu}>
-					<span></span><span></span>
-				</button>
+				<div class="menu-controls">
+					<button class="burger" data-home={home} aria-expanded="false" aria-controls="sheet" aria-label={c.nav.menu}>
+						<span></span><span></span>
+					</button>
+					{!isHome && <a class="home-exit" href={home} aria-label={lang === 'cs' ? 'Zpět na hlavní stránku' : 'Back to homepage'}>×</a>}
+				</div>
 			</div>
 		</header>
 
@@ -335,6 +339,24 @@ const links = [
 		.burger {
 			width: 2rem;
 		}
+	}
+	.menu-controls {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 0.05rem;
+	}
+	.home-exit {
+		font-family: var(--display);
+		font-size: 1.65rem;
+		font-weight: 600;
+		line-height: 0.75;
+		color: var(--fg);
+		text-decoration: none;
+	}
+	.home-exit:hover {
+		color: var(--accent);
 	}
 	.burger {
 		display: block;
