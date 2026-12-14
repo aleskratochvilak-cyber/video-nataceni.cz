@@ -16,6 +16,7 @@ export const paths = {
 	contact: { cs: withBase('/cs/kontakt/'), en: withBase('/en/contact/') },
 	events: { cs: withBase('/cs/kameraman-na-akce-a-konference/'), en: withBase('/en/events-and-conferences/') },
 	municipalities: { cs: withBase('/cs/videa-pro-mesta-a-obce/'), en: withBase('/en/videos-for-towns-and-municipalities/') },
+	weddings: { cs: withBase('/cs/svatebni-videa/'), en: withBase('/en/wedding-videos/') },
 	aftermovies: { cs: withBase('/cs/aftermovie-reportaze-z-akci/'), en: withBase('/en/aftermovies-and-event-films/') },
 	gdpr: { cs: withBase('/cs/gdpr/'), en: withBase('/en/gdpr/') },
 	faq: { cs: withBase('/cs/faq/'), en: withBase('/en/faq/') },
