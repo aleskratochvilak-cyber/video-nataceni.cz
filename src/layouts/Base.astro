@@ -144,9 +144,13 @@ const links = [
 					document.body.style.overflow = open ? 'hidden' : '';
 				};
 				closeMenu = () => setOpen(false);
-				burger?.addEventListener('click', () =>
-					setOpen(burger.getAttribute('aria-expanded') !== 'true'),
-				);
+				burger?.addEventListener('click', () => {
+					if (burger.getAttribute('aria-expanded') === 'true') {
+						window.location.href = home;
+						return;
+					}
+					setOpen(true);
+				});
 				sheet?.addEventListener('click', (e) => {
 					if ((e.target as HTMLElement).closest('a')) setOpen(false);
 				});
