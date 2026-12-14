@@ -27,7 +27,7 @@ const c = content[lang];
 const other = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
 const home = paths.home[lang];
 const links = [
-	{ href: `${home}#sluzby`, label: c.nav.services },
+	{ href: paths.weddings[lang], label: lang === 'cs' ? 'Svatební videa' : 'Wedding videos' },
 	{ href: paths.aftermovies[lang], label: lang === 'cs' ? 'Aftermovie' : 'Aftermovies' },
 	{ href: paths.events[lang], label: lang === 'cs' ? 'Konference a firemní akce' : 'Conferences & corporate events' },
 	{ href: paths.municipalities[lang], label: lang === 'cs' ? 'Videa pro města a obce' : 'Videos for towns and municipalities' },
