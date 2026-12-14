@@ -105,7 +105,7 @@ const links = [
 						</a>
 					))
 				}
-				<button class="burger" aria-expanded="false" aria-controls="sheet" aria-label={c.nav.menu}>
+				<button class="burger" data-home={home} aria-expanded="false" aria-controls="sheet" aria-label={c.nav.menu}>
 					<span></span><span></span>
 				</button>
 			</div>
@@ -146,7 +146,8 @@ const links = [
 				closeMenu = () => setOpen(false);
 				burger?.addEventListener('click', () => {
 					if (burger.getAttribute('aria-expanded') === 'true') {
-						window.location.href = home;
+						const homeUrl = burger.dataset.home;
+						if (homeUrl) window.location.assign(homeUrl);
 						return;
 					}
 					setOpen(true);
