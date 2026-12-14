@@ -32,8 +32,6 @@ const links = [
 	{ href: paths.events[lang], label: lang === 'cs' ? 'Konference a firemní akce' : 'Conferences & corporate events' },
 	{ href: `${home}#tvorba`, label: c.nav.work },
 	{ href: `${home}#o-nas`, label: c.nav.about },
-	{ href: paths.blog[lang], label: c.nav.blog },
-	{ href: paths.faq[lang], label: c.nav.faq },
 	{ href: paths.contact[lang], label: c.nav.contact },
 ];
 ---
@@ -120,6 +118,16 @@ const links = [
 			<slot />
 		</main>
 
+		<footer class="site-footer">
+			<div class="site-footer__inner">
+				<p class="site-footer__copy">© {new Date().getFullYear()} video-natáčení.cz · {c.footer.rights}</p>
+				<nav class="site-footer__links" aria-label={lang === 'cs' ? 'Další odkazy' : 'More links'}>
+					<a href={paths.blog[lang]}>{c.nav.blog}</a>
+					<a href={paths.faq[lang]}>{c.nav.faq}</a>
+					<a href={paths.gdpr[lang]}>{lang === 'cs' ? 'Ochrana osobních údajů' : 'Privacy policy'}</a>
+				</nav>
+			</div>
+		</footer>
 
 		<script>
 			// Runs once per page load
@@ -378,5 +386,39 @@ const links = [
 	}
 	.sheet a:hover {
 		color: var(--accent);
+	}
+	.site-footer {
+		border-top: 1px solid var(--line);
+		background: var(--bg);
+		padding: 1.4rem max(var(--pad), calc((100vw - 80rem) / 2 + var(--pad)));
+		color: var(--muted);
+		font-size: 0.85rem;
+	}
+	.site-footer__inner {
+		max-width: 80rem;
+		margin-inline: auto;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem 2rem;
+		flex-wrap: wrap;
+	}
+	.site-footer__copy {
+		margin: 0;
+	}
+	.site-footer__links {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+		flex-wrap: wrap;
+	}
+	.site-footer__links a:hover {
+		color: var(--fg);
+	}
+	@media (max-width: 600px) {
+		.site-footer__inner {
+			align-items: flex-start;
+			flex-direction: column;
+		}
 	}
 </style>
