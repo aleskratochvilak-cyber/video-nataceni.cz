@@ -10,7 +10,8 @@ export const GET: APIRoute = ({ site }) => {
 		...Object.values(paths),
 		...posts.map((p) => ({ cs: postPath('cs', p.slug), en: postPath('en', p.slug) })),
 	];
-	const urls = [\n\t...pages.flatMap((page) =>
+	const urls = [
+	...pages.flatMap((page) =>
 		(Object.keys(page) as (keyof typeof page)[]).map((lang) => {
 			const alternates = [
 				...(Object.keys(page) as (keyof typeof page)[]).map(
