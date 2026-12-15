@@ -256,6 +256,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 			const frame = dlg?.querySelector('.player__frame');
 			const close = () => {
 				if (frame) frame.innerHTML = '';
+				dlg?.classList.remove('player--vertical');
 				dlg?.close();
 			};
 			document.querySelectorAll<HTMLButtonElement>('.tile').forEach((tile) =>
@@ -268,11 +269,15 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 					f.allowFullscreen = true;
 					f.title = dlg.getAttribute('aria-label') ?? '';
 					frame.replaceChildren(f);
+					dlg.classList.toggle('player--vertical', tile.classList.contains('tile--vertical'));
 					dlg.showModal();
 				}),
 			);
 			dlg?.querySelector('.player__x')?.addEventListener('click', close);
-			dlg?.addEventListener('close', () => frame && (frame.innerHTML = ''));
+			dlg?.addEventListener('close', () => {
+				if (frame) frame.innerHTML = '';
+				dlg.classList.remove('player--vertical');
+			});
 			dlg?.addEventListener('click', (e) => e.target === dlg && close());
 		}
 
@@ -636,6 +641,13 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 	}
 	.player__frame {
 		aspect-ratio: 16 / 9;
+	}
+	#player.player--vertical {
+		width: min(90vw, 56.25dvh, 28rem);
+		max-height: 85dvh;
+	}
+	#player.player--vertical .player__frame {
+		aspect-ratio: 9 / 16;
 	}
 	/* Focus lands here on open so the close button isn't ringed; Tab still shows its ring */
 	.player__frame:focus {
