@@ -576,10 +576,13 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 	}
 	/* Reels / Shorts: crop the blurred side-fill from the landscape YouTube thumbnail */
 	.tile--vertical {
-		width: min(100%, 22rem);
+		width: min(100%, 12rem);
 		aspect-ratio: 9 / 16;
 		margin-inline: auto;
 		background: #000;
+	}
+	@media (max-width: 700px) {
+		.tile--vertical { width: min(100%, 10rem); }
 	}
 	.tile--vertical img {
 		display: block;
