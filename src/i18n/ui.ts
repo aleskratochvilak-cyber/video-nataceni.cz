@@ -62,16 +62,16 @@ interface Content {
 export const content: Record<Lang, Content> = {
 	cs: {
 		meta: {
-			title: 'Video-natáčení – svatby, firemní akce i promo videa',
+			title: 'Kameraman Praha | Aftermovie, firemní a eventová videa',
 			description:
-				'Tvoříme svatební videa, firemní spoty a eventové záznamy, které zaujmou emoce i klienty. Kameraman, videomaker, producent.',
+				'Kameraman a videomaker pro aftermovie, reportáže z akcí, konference a firemní videa. Praha, Středočeský kraj i natáčení po celé ČR.',
 		},
 		nav: { services: 'Služby', work: 'Portfolio', about: 'O nás', blog: 'Blog', faq: 'FAQ', contact: 'Kontakt', menu: 'Menu', close: 'Zavřít' },
 		hero: {
 			kicker: 'Kameraman · Videomaker · Produkce',
 			line1: 'Videa, která',
 			line2: 'vyprávějí příběh.',
-			sub: 'Od prvního záběru po poslední střih. Pomůžeme vaší značce obrazem.',
+			sub: 'Profesionální natáčení videí pro firmy, pořadatele akcí i města. Aftermovie, reportáže a firemní videa – Praha, Středočeský kraj i celá ČR.',
 			cta: 'Nezávazná poptávka',
 		},
 		services: {
