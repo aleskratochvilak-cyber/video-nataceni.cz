@@ -10,7 +10,7 @@ export const GET: APIRoute = ({ site }) => {
 		...Object.values(paths),
 		...posts.map((p) => ({ cs: postPath('cs', p.slug), en: postPath('en', p.slug) })),
 	];
-	const urls = pages.flatMap((page) =>
+	const urls = [\n\t...pages.flatMap((page) =>
 		(Object.keys(page) as (keyof typeof page)[]).map((lang) => {
 			const alternates = [
 				...(Object.keys(page) as (keyof typeof page)[]).map(
@@ -20,7 +20,9 @@ export const GET: APIRoute = ({ site }) => {
 			].join('\n');
 			return `  <url>\n    <loc>${abs(page[lang])}</loc>\n${alternates}\n  </url>`;
 		}),
-	);
+	),
+	`  <url>\n    <loc>${abs('/lokalita/kameraman-praha/')}</loc>\n  </url>`,
+	];
 	const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.join('\n')}
