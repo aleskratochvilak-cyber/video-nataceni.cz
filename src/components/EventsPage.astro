@@ -15,6 +15,10 @@ const copy = {
     work: 'Ukázky realizací',
     detail: 'Od záznamu přednášek a důležitých momentů až po dynamické aftermovie, které zachytí atmosféru celé akce.',
     offer: 'Co pro Vás vytváříme',
+    processTitle: 'Co domluvíme před natáčením',
+    processText: 'U konference si předem ujasníme program, časový harmonogram, počet přednáškových sálů a požadovaný rozsah záznamu. Důležité je také vědět, zda potřebujete celý záznam vystoupení, sestřih nejdůležitějších momentů, rozhovory s účastníky, nebo kombinaci těchto výstupů.',
+    outputsTitle: 'Video výstupy pro další využití',
+    outputsText: 'Podle zadání může vzniknout samostatný záznam přednášek, krátká reportáž z průběhu konference, aftermovie nebo několik kratších videí pro web a sociální sítě. Výsledný formát a délku přizpůsobíme tomu, kde a jak chcete video používat.',
     items: ['Natáčení konferencí a přednášek', 'Firemní setkání a společenské akce', 'Aftermovie a reportáže', 'Krátká videa pro web a sociální sítě'],
     area: 'Praha, Středočeský kraj a celá ČR.',
     cta: 'Poptat natáčení',
@@ -67,12 +71,21 @@ const videoIds = ['H_BA-Xo0QS8', 'DF43c0dtMwM'];
       <section class="event-page__offer">
         <h2 class="event-page__heading">{copy.offer}</h2>
         <ul>{copy.items.map((item) => <li>{item}</li>)}</ul>
+        <h2 class="event-page__heading">{copy.processTitle}</h2>
+        <p class="event-page__detail">{copy.processText}</p>
+        <h2 class="event-page__heading">{copy.outputsTitle}</h2>
+        <p class="event-page__detail">{copy.outputsText}</p>
       </section>
 
       <div class="event-page__bottom">
         <p>{copy.area}</p>
         <a class="btn btn--solid" href={paths.contact[lang]}>{copy.cta}</a>
       </div>
+      <p class="event-page__back">
+        Hledáte spíše dynamické video z festivalu nebo městské slavnosti? Podívejte se na
+        <a href={paths.aftermovies[lang]}>aftermovie a reportáže z akcí</a>. Pro představení města či obce nabízíme také
+        <a href={paths.municipalities[lang]}>propagační videa pro samosprávy</a>.
+      </p>
     </div>
   </section>
 
