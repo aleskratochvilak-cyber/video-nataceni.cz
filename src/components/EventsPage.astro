@@ -15,6 +15,10 @@ const copy = {
     work: 'Ukázky realizací',
     detail: 'Od záznamu přednášek a důležitých momentů až po dynamické aftermovie, které zachytí atmosféru celé akce.',
     offer: 'Co pro Vás vytváříme',
+    processTitle: 'Co domluvíme před natáčením',
+    processText: 'U konference si předem ujasníme program, časový harmonogram, počet přednáškových sálů a požadovaný rozsah záznamu. Důležité je také vědět, zda potřebujete celý záznam vystoupení, sestřih nejdůležitějších momentů, rozhovory s účastníky, nebo kombinaci těchto výstupů.',
+    outputsTitle: 'Video výstupy pro další využití',
+    outputsText: 'Podle zadání může vzniknout samostatný záznam přednášek, krátká reportáž z průběhu konference, aftermovie nebo několik kratších videí pro web a sociální sítě. Výsledný formát a délku přizpůsobíme tomu, kde a jak chcete video používat.',
     items: ['Natáčení konferencí a přednášek', 'Firemní setkání a společenské akce', 'Aftermovie a reportáže', 'Krátká videa pro web a sociální sítě'],
     area: 'Praha, Středočeský kraj a celá ČR.',
     cta: 'Poptat natáčení',
@@ -30,6 +34,10 @@ const copy = {
     detail: 'From talks and key moments to dynamic aftermovies that capture the atmosphere of an event.',
     offer: 'What we film',
     items: ['Conferences and talks', 'Corporate gatherings and events', 'Aftermovies and event highlights', 'Short videos for websites and social media'],
+    processTitle: 'What we clarify before filming',
+    processText: 'For a conference, we first review the schedule, timetable, number of rooms and required recording scope. It is also important to establish whether you need full recordings of presentations, a highlights edit, interviews with participants, or a combination of these formats.',
+    outputsTitle: 'Video deliverables for further use',
+    outputsText: 'Depending on the brief, the result can include individual presentation recordings, a short conference report, an aftermovie or several shorter videos for websites and social media. We tailor the format and length to the way you plan to use the footage.',
     area: 'Prague, Central Bohemia and throughout the Czech Republic.',
     cta: 'Request a quote',
     back: 'More work is available in the portfolio on the homepage.'
@@ -67,12 +75,21 @@ const videoIds = ['H_BA-Xo0QS8', 'DF43c0dtMwM'];
       <section class="event-page__offer">
         <h2 class="event-page__heading">{copy.offer}</h2>
         <ul>{copy.items.map((item) => <li>{item}</li>)}</ul>
+        <h2 class="event-page__heading">{copy.processTitle}</h2>
+        <p class="event-page__detail">{copy.processText}</p>
+        <h2 class="event-page__heading">{copy.outputsTitle}</h2>
+        <p class="event-page__detail">{copy.outputsText}</p>
       </section>
 
       <div class="event-page__bottom">
         <p>{copy.area}</p>
         <a class="btn btn--solid" href={paths.contact[lang]}>{copy.cta}</a>
       </div>
+      {lang === 'cs' && (      <p class="event-page__back">
+        Hledáte spíše dynamické video z festivalu nebo městské slavnosti? Podívejte se na
+        <a href={paths.aftermovies[lang]}>aftermovie a reportáže z akcí</a>. Pro představení města či obce nabízíme také
+        <a href={paths.municipalities[lang]}>propagační videa pro samosprávy</a>.
+      </p>)}
     </div>
   </section>
 

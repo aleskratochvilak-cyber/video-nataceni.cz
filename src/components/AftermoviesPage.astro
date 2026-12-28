@@ -15,6 +15,10 @@ const copy = {
     work: 'Ukázky z realizovaných akcí',
     detail: 'Ukázky z různých typů akcí – od městských slavností a festivalů přes sportovní události až po kulturní a komunitní program. Výběr představuje různé podoby eventového natáčení.',
     offer: 'Jaké akce natáčíme',
+    workflowTitle: 'Jak probíhá natáčení a výroba aftermovie',
+    workflowText: 'Před akcí si upřesníme program, důležité body, partnery a záběry, které mají ve videu zaznít. Na místě sledujeme hlavní program i atmosféru, návštěvníky, účinkující, zázemí a detaily. Při střihu záběry skládáme do krátkého příběhu, který odpovídá charakteru konkrétní akce.',
+    outputsTitle: 'Výstupy podle účelu videa',
+    outputsText: 'Základem bývá hlavní aftermovie pro web a prezentaci akce. Podle zadání lze připravit také kratší sestřihy a vertikální formáty pro sociální sítě. Rozsah natáčení i výslednou délku domlouváme předem podle programu a rozpočtu pořadatele.', 
     categories: [
       ['Městské slavnosti a tradiční festivaly', 'Městské slavnosti, vinobraní, posvícení, folklorní festivaly a historické slavnosti.'],
       ['Sportovní akce a závody', 'Běžecké události, závody, sportovní dny a komunitní sportovní akce.'],
@@ -38,6 +42,10 @@ const copy = {
     work: 'Selected event films',
     detail: 'Selected videos from different types of events – from city celebrations and festivals to sporting events, cultural programmes and community gatherings.',
     offer: 'Types of events we film',
+    workflowTitle: 'How we film and produce an aftermovie',
+    workflowText: 'Before the event, we clarify the schedule, key moments, partners and any specific shots that should be included. On site, we capture the main programme as well as the atmosphere, visitors, performers, backstage activity and details. During editing, we shape the footage into a short story that reflects the character of the event.',
+    outputsTitle: 'Video formats for different purposes',
+    outputsText: 'The main deliverable is usually an aftermovie for the event website and presentation. Depending on the brief, shorter edits and vertical versions for social media can also be prepared. We agree on the filming scope and final length in advance, based on the programme and the organiser’s budget.',
     categories: [
       ['City celebrations and traditional festivals', 'City festivals, wine festivals, traditional celebrations, folklore festivals and historical celebrations.'],
       ['Sporting events and races', 'Running events, races, sports days and community sporting events.'],
@@ -97,6 +105,13 @@ const videos = [
       </section>
 
       <section class="aftermovies-page__offer">
+        <h2 class="aftermovies-page__heading">{copy.workflowTitle}</h2>
+        <p class="aftermovies-page__detail">{copy.workflowText}</p>
+        <h2 class="aftermovies-page__heading">{copy.outputsTitle}</h2>
+        <p class="aftermovies-page__detail">{copy.outputsText}</p>
+      </section>
+
+      <section class="aftermovies-page__offer">
         <h2 class="aftermovies-page__heading">{copy.examplesTitle}</h2>
         <p class="aftermovies-page__detail">{copy.examples}</p>
       </section>
@@ -104,6 +119,11 @@ const videos = [
       <section class="aftermovies-page__area">
         <h2 class="aftermovies-page__heading">{copy.areaTitle}</h2>
         <p>{copy.area}</p>
+        {lang === 'cs' && (        <p class="aftermovies-page__detail">
+          Pokud potřebujete spíše kompletní záznam přednášek nebo firemního programu, podívejte se také na
+          <a href={paths.events[lang]}>natáčení akcí a konferencí</a>. Pro města a obce nabízíme také
+          <a href={paths.municipalities[lang]}>propagační videa</a>.
+        </p>)}
       </section>
 
     </div>

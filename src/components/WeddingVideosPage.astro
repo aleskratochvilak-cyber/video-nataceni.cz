@@ -15,6 +15,10 @@ const copy = {
     sample: 'Ukázky svatebních videí',
     details: ['Svatební video – ukázka 1', 'Svatební video – ukázka 2'],
     approach: 'Od příprav po večerní oslavu',
+    planningTitle: 'Jak si natáčení naplánujeme',
+    planningText: 'Před svatbou společně probereme harmonogram dne, místo obřadu a oslavy, důležité osoby i okamžiky, které si přejete zachytit. Podle délky programu a vašich představ domluvíme rozsah natáčení i podobu výsledného filmu.',
+    resultTitle: 'Podoba výsledného videa',
+    resultText: 'Cílem je přehledný film, ke kterému se budete moci vracet a znovu si připomenout atmosféru dne, průběh obřadu, gratulace i večerní oslavu. Konkrétní délku a styl zpracování stanovíme podle domluveného rozsahu.',
     text: 'Zachytíme důležité okamžiky svatebního dne – od příprav a obřadu až po večerní oslavu. Na přání můžeme zajistit také služby svatebního fotografa.',
     other: 'Natáčíme také rodinné oslavy, narozeniny a kulatá výročí.',
     areaTitle: 'Kde natáčíme',
@@ -32,6 +36,10 @@ const copy = {
     details: ['Wedding video – sample 1', 'Wedding video – sample 2'],
     approach: 'From preparations to the evening celebration',
     text: 'We agree on the filming coverage according to your plans – from preparations and the ceremony to congratulations, shared moments and the evening programme. We discuss the key moments and the style of the final film in advance.',
+    planningTitle: 'Planning the filming',
+    planningText: 'Before the wedding, we discuss the day’s schedule, the ceremony and reception venues, the people who matter to you and the moments you want to preserve. We agree on the filming coverage and the style of the final film according to your plans.',
+    resultTitle: 'The finished wedding film',
+    resultText: 'The aim is to create a film you can return to and use to relive the atmosphere of the day, the ceremony, congratulations and the evening celebration. We agree on the length and editing style in advance.',
     other: 'Alongside weddings, we also film family gatherings and birthday celebrations. A 50th birthday can be a major celebration in its own right and worth preserving on film.',
     areaTitle: 'Where we film',
     area: 'We travel throughout the Czech Republic, most often in Prague, Central Bohemia and other parts of Bohemia. Moravia is possible by arrangement.',
@@ -69,11 +77,17 @@ const videos = ['bJ5k_tBmGE0', 'nPUO2rg4I4s'];
         <h2>{copy.approach}</h2>
         <p>{copy.text}</p>
         <p>{copy.other}</p>
+        <h2>{copy.planningTitle}</h2>
+        <p>{copy.planningText}</p>
+        <h2>{copy.resultTitle}</h2>
+        <p>{copy.resultText}</p>
       </section>
 
       <section class="wedding-page__area">
         <h2>{copy.areaTitle}</h2>
         <p>{copy.area}</p>
+        {lang === 'cs' && (        <p>Vedle svateb natáčíme také <a href={paths.aftermovies[lang]}>festivaly a veřejné akce</a> a
+          <a href={paths.events[lang]}>firemní setkání a konference</a>.</p>)}
       </section>
 
       <div class="wedding-page__bottom">
