@@ -80,11 +80,19 @@ export const content: Record<Lang, Content> = {
 				{
 					title: 'Aftermovie a reportáže z akcí',
 					text: 'Dynamická videa z městských slavností, festivalů, kulturních a sportovních akcí. Zachytíme atmosféru, emoce i to nejdůležitější z celé události.',
+					link: { label: 'Aftermovie a reportáže z akcí', href: paths.aftermovies.cs },
 					tags: ['aftermovie', 'festivaly a slavnosti', 'reportáže z akcí'],
+				},
+				{
+					title: 'Svatební videa',
+					text: 'Filmové zachycení svatebního dne od příprav a obřadu po večerní oslavu. Natáčíme také rodinné oslavy, narozeniny a významná výročí.',
+					link: { label: 'Svatební videa', href: paths.weddings.cs },
+					tags: ['svatební kameraman', 'svatební film', 'rodinné oslavy'],
 				},
 				{
 					title: 'Konference a firemní akce',
 					text: 'Profesionální videozáznamy a reportáže z konferencí, firemních setkání a společenských akcí. Připravíme také krátké výstupy pro sociální sítě.',
+					link: { label: 'Natáčení akcí a konferencí', href: paths.events.cs }, 
 					tags: ['konference', 'firemní eventy', 'krátká videa a Reels'],
 				},
 				{
@@ -96,6 +104,7 @@ export const content: Record<Lang, Content> = {
 				{
 					title: 'Videopodcasty a rozhovory',
 					text: 'Natáčení videopodcastů, rozhovorů a odborného videoobsahu. Zkušenosti zahrnují také zdravotnická témata a rozhovory s odborníky.',
+					link: { label: 'Natáčení videopodcastů', href: paths.videoPodcasts.cs }, 
 					tags: ['videopodcasty', 'rozhovory', 'odborná videa'],
 				},
 				{
