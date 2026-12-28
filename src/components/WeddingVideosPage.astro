@@ -15,6 +15,10 @@ const copy = {
     sample: 'Ukázky svatebních videí',
     details: ['Svatební video – ukázka 1', 'Svatební video – ukázka 2'],
     approach: 'Od příprav po večerní oslavu',
+    planningTitle: 'Jak si natáčení naplánujeme',
+    planningText: 'Před svatbou společně probereme harmonogram dne, místo obřadu a oslavy, důležité osoby i okamžiky, které si přejete zachytit. Podle délky programu a vašich představ domluvíme rozsah natáčení i podobu výsledného filmu.',
+    resultTitle: 'Podoba výsledného videa',
+    resultText: 'Cílem je přehledný film, ke kterému se budete moci vracet a znovu si připomenout atmosféru dne, průběh obřadu, gratulace i večerní oslavu. Konkrétní délku a styl zpracování stanovíme podle domluveného rozsahu.',
     text: 'Zachytíme důležité okamžiky svatebního dne – od příprav a obřadu až po večerní oslavu. Na přání můžeme zajistit také služby svatebního fotografa.',
     other: 'Natáčíme také rodinné oslavy, narozeniny a kulatá výročí.',
     areaTitle: 'Kde natáčíme',
@@ -69,11 +73,17 @@ const videos = ['bJ5k_tBmGE0', 'nPUO2rg4I4s'];
         <h2>{copy.approach}</h2>
         <p>{copy.text}</p>
         <p>{copy.other}</p>
+        <h2>{copy.planningTitle}</h2>
+        <p>{copy.planningText}</p>
+        <h2>{copy.resultTitle}</h2>
+        <p>{copy.resultText}</p>
       </section>
 
       <section class="wedding-page__area">
         <h2>{copy.areaTitle}</h2>
         <p>{copy.area}</p>
+        <p>Vedle svateb natáčíme také <a href={paths.aftermovies[lang]}>festivaly a veřejné akce</a> a
+          <a href={paths.events[lang]}>firemní setkání a konference</a>.</p>
       </section>
 
       <div class="wedding-page__bottom">
