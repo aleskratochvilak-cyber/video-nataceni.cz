@@ -17,6 +17,10 @@ const copy = {
     approach: 'Co může video představit',
     items: ['Život a atmosféru města nebo městské části', 'Veřejné projekty, investice a proměny veřejného prostoru', 'Místní kulturní, sportovní a komunitní dění', 'Služby, zajímavá místa a důvody, proč zde žít nebo navštívit'],
     process: 'Od námětu po hotové video',
+    formatsTitle: 'Kde může město video využít',
+    formatsText: 'Reprezentativní video může sloužit na oficiálním webu města, při představování investičních záměrů, na veřejných prezentacích nebo jako obsah pro sociální sítě. Kratší verze lze připravit pro konkrétní kanály a kampaně.',
+    audienceTitle: 'Pro koho je natáčení určené',
+    audienceText: 'Spolupráce je vhodná pro města, městské části, obce i jejich příspěvkové organizace. Předem si stanovíme hlavní sdělení, cílovou skupinu a místa či projekty, které mají být ve videu představeny.',
     processText: 'Rozsah natáčení přizpůsobíme cíli projektu. Zajistíme přípravu, natáčení, případně letecké záběry dronem, střih i finální výstupy v podobách vhodných pro web a sociální sítě.',
     area: 'Působíme především v Praze a Středočeském kraji, po dohodě také v dalších regionech.',
     cta: 'Probrat váš projekt',
@@ -69,11 +73,25 @@ const videoId = 'rRz8V0_ts_k';
         <p>{copy.processText}</p>
       </section>
 
+      <section class="municipal-page__section">
+        <h2>{copy.formatsTitle}</h2>
+        <p>{copy.formatsText}</p>
+      </section>
+
+      <section class="municipal-page__section">
+        <h2>{copy.audienceTitle}</h2>
+        <p>{copy.audienceText}</p>
+      </section>
+
       <div class="municipal-page__bottom">
         <p>{copy.area}</p>
         <a class="btn btn--solid" href={paths.contact[lang]}>{copy.cta}</a>
       </div>
       <p class="municipal-page__portfolio">{copy.portfolio} <a href={`${paths.home[lang]}#tvorba`}>{lang === 'cs' ? 'Zobrazit portfolio' : 'View portfolio'}</a></p>
+      <p class="municipal-page__portfolio">
+        Natáčíme také <a href={paths.aftermovies[lang]}>aftermovie a reportáže z městských akcí</a> nebo
+        <a href={paths.events[lang]}>firemní akce a konference</a>.
+      </p>
     </div>
   </section>
 
